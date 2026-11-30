@@ -4190,6 +4190,35 @@
 .custom-alert-box.type-info .custom-alert-icon { background: #dbeafe; color: #2563eb; }
 
 
+.role-selector {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.role-option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.role-option:has(input:checked) {
+  border-color: #4f46e5;
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.role-option input {
+  accent-color: #4f46e5;
+}
+
     </style>
   </head>
 
@@ -5668,6 +5697,23 @@
               </div>
               <span class="field-msg">Please enter your full name.</span>
             </div>
+
+            <!-- Role Selection -->
+        <div class="auth-field" id="signupRoleField">
+          <label>Select Account Type</label>
+
+          <div class="role-selector">
+            <label class="role-option">
+              <input type="radio" name="role" value="student" checked />
+              <span>Student</span>
+            </label>
+
+            <label class="role-option">
+              <input type="radio" name="role" value="teacher" />
+              <span>Teacher</span>
+            </label>
+          </div>
+        </div>
 
             <div class="auth-field" id="signupEmailField">
               <label for="signupEmail">Email Address</label>

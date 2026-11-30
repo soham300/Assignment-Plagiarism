@@ -25,5 +25,6 @@ const fileScema=new mongooes.Schema({
 
 })
 
+
 const filedata=mongooes.model("filedata",fileScema)
 module.exports=filedata
