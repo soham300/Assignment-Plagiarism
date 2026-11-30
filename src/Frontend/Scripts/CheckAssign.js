@@ -1,3 +1,4 @@
+import { extractText } from "./DocumentParser.js";
 import {
   addfiles,
   processEntry,
@@ -499,7 +500,7 @@ analyzeBtn.addEventListener("click", async function () {
     for (let i = 0; i < filesToProcess.length; i++) {
       const file = filesToProcess[i];
       let content = "";
-      try { content = await file.text(); } catch (error) { content = "Content of " + file.name; }
+      try { content = await extractText(file); } catch (e) { try { content = await file.text(); } catch (error) { content = "Content of " + file.name; } }
       rawTextMap[file.name] = content;
       const chunks = createChunksLinear(content, 100);
       for (let j = 0; j < chunks.length; j++) {
@@ -530,8 +531,8 @@ analyzeBtn.addEventListener("click", async function () {
     console.log(filedetails)
 
     try {
-      await fetch(
-        "http://localhost:8005/filedata/",
+      const resp = await fetch(
+        "http://localhost:8005/filedata",
         {
           method: "PUT",
           headers: {
@@ -542,10 +543,12 @@ analyzeBtn.addEventListener("click", async function () {
             filedetails: filedetails
           })
         });
-    }
-
-    
-    catch (err) {
+      if (!resp.ok) {
+        console.error("Failed to save file data:", await resp.text());
+      } else {
+        console.log("File data saved to database successfully");
+      }
+    } catch (err) {
       console.error("Failed to save file data:", err);
     }
 
@@ -619,7 +622,7 @@ analyzeBtn.addEventListener("click", async function () {
 
     updateProgress(progressValues[0], stageNames[0]);
     let tContent = "";
-    try { tContent = await refTeacherFile.text(); } catch (e) { tContent = "Content of " + refTeacherFile.name; }
+    try { tContent = await extractText(refTeacherFile); } catch (err) { try { tContent = await refTeacherFile.text(); } catch (e) { tContent = "Content of " + refTeacherFile.name; } }
     rawTextMap[refTeacherFile.name] = tContent;
     teacherChunks = createChunksLinear(tContent, 100);
     for (let j = 0; j < teacherChunks.length; j++) {
@@ -631,7 +634,7 @@ analyzeBtn.addEventListener("click", async function () {
     for (let i = 0; i < refStudentFiles.length; i++) {
       const file = refStudentFiles[i];
       let sContent = "";
-      try { sContent = await file.text(); } catch (e) { sContent = "Content of " + file.name; }
+      try { sContent = await extractText(file); } catch (err) { try { sContent = await file.text(); } catch (e) { sContent = "Content of " + file.name; } }
       rawTextMap[file.name] = sContent;
       const chunks = createChunksLinear(sContent, 100);
       for (let j = 0; j < chunks.length; j++) {
@@ -640,6 +643,38 @@ analyzeBtn.addEventListener("click", async function () {
       studentChunksList.push(chunks);
     }
     await wait(stageDelays[1]);
+
+    // Save teacher and student file details to filedata
+    try {
+      const token = localStorage.getItem("token");
+      if (token) {
+        const teacherFileDetails = [
+          { filename: refTeacherFile.name, filesize: refTeacherFile.size, chunks: teacherChunks }
+        ];
+        for (let i = 0; i < refStudentFiles.length; i++) {
+          teacherFileDetails.push({
+            filename: refStudentFiles[i].name,
+            filesize: refStudentFiles[i].size,
+            chunks: studentChunksList[i]
+          });
+        }
+        const resp = await fetch("http://localhost:8005/filedata", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({ filedetails: teacherFileDetails })
+        });
+        if (!resp.ok) {
+          console.error("Failed to save teacher mode filedata:", await resp.text());
+        } else {
+          console.log("Teacher mode filedata saved to database successfully");
+        }
+      }
+    } catch (err) {
+      console.error("Error saving teacher mode filedata:", err);
+    }
 
     const stageElements = aEngine.querySelectorAll(".ae-stage");
     const lines = aStage.querySelectorAll('.connection-line');
@@ -691,6 +726,7 @@ analyzeBtn.addEventListener("click", async function () {
         textB: studentText,
         filefirstmatches: matchesA,
         filesecondmatches: matchesB,
+        commonGramsSet: commonGrams,
         similarwords: commonGrams.size,
         roundedscore: Math.round(Math.max(0, Math.min(100, score))),
         studentIndex: i + 1,
@@ -780,7 +816,8 @@ async function displayResults(files, score) {
           Authorization: `Bearer ${token}`
         },
         body: JSON.stringify({
-          fileresult:addtoarr})
+          fileresult: addtoarr
+        })
       });
       console.log("Result saved to database successfully");
     }
@@ -801,153 +838,231 @@ async function displayResults(files, score) {
 
 
 async function displayTeacherStudentResults(results) {
-    if (!results || results.length === 0) {
-        console.error("No results to display");
-        return;
-    }
+  if (!results || results.length === 0) {
+    console.error("No results to display");
+    return;
+  }
 
-    try {
-        const arrtoallstudetscomparetoteacher = [
-            { mode: "teachers" },
-            ...results
-        ];
+  try {
+    const arrtoallstudetscomparetoteacher = [
+      { mode: "teachers" },
+      ...results
+    ];
 
-        const token = localStorage.getItem("token");
+    const token = localStorage.getItem("token");
 
-        if (!token) {
-            console.error("No login token found");
-        } else {
-            const response = await fetch(
-                "http://localhost:8005/fileresult",
-                {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json",
-                        Authorization: `Bearer ${token}`
-                    },
-                    body: JSON.stringify({
-                        fileresult: arrtoallstudetscomparetoteacher
-                    })
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Failed to save result");
-            }
-
-            console.log("Teacher results saved successfully", data);
+    if (!token) {
+      console.error("No login token found");
+    } else {
+      const response = await fetch(
+        "http://localhost:8005/fileresult",
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            fileresult: arrtoallstudetscomparetoteacher
+          })
         }
+      );
 
-    } catch (err) {
-        console.error("Failed to save result:", err);
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to save result");
+      }
+
+      console.log("Teacher results saved successfully", data);
     }
 
-    renderUIforteachers(results);
+  } catch (err) {
+    console.error("Failed to save result:", err);
+  }
 
-    try {
-        sessionStorage.setItem("lastSessionMode", "teachers");
-        sessionStorage.setItem("lastSessionResult", JSON.stringify(results));
-    } catch (e) {
-        console.error("SessionStorage save failed", e);
-    }
+  renderUIforteachers(results);
+
+  try {
+    sessionStorage.setItem("lastSessionMode", "teachers");
+    sessionStorage.setItem("lastSessionResult", JSON.stringify(results));
+  } catch (e) {
+    console.error("SessionStorage save failed", e);
+  }
 }
 
 
 function renderUIforteachers(results) {
-  const studentView = document.querySelector(".results-wrap");
-  if (studentView) {
-    studentView.style.display = "none";
+  if (!results || results.length === 0) return;
+
+  // Ensure results-wrap is visible (all modern elements live here)
+  const resultsWrap = document.querySelector(".results-wrap");
+  if (resultsWrap) {
+    resultsWrap.style.display = "flex";
   }
 
-  let teacherView = document.getElementById("teacherResultsView");
-  if (!teacherView) {
-    teacherView = document.createElement("div");
-    teacherView.id = "teacherResultsView";
-    teacherView.className = "results-wrap-teacher";
-    teacherView.innerHTML = `
-      <div class="document-viewer">
-        <div class="doc-header">
-          <h2 class="doc-title" id="docTitle">Student Document</h2>
-          <div class="doc-meta"><span>📄 Compared against Teacher Reference</span></div>
-        </div>
-        <div class="doc-content" id="docContent"></div>
-      </div>
-      <div class="sidebar">
-        <div class="matched-sources">
-          <h3>Student Files</h3>
-          <p>Select a student to view their matches with the teacher.</p>
-          <div class="source-list" id="sourceList"></div>
-        </div>
-        <div class="analysis-summary">
-          <h3>Analysis Summary</h3>
-          <div class="overall-score">
-            <div class="score-value" id="overallScore">0%</div>
-            <div class="score-label">Average Similarity</div>
-            <div class="score-bar"><div class="score-fill" id="scoreFill" style="width: 0%"></div></div>
-          </div>
-          <div class="summary-stats">
-            <div class="stat-row"><span class="stat-label">Matching Sections</span><span class="stat-value" id="matchingSections">0</span></div>
-            <div class="stat-row"><span class="stat-label">Highest Match</span><span class="stat-value" id="referenceMatch">0%</span></div>
-            <div class="stat-row"><span class="stat-label">Students Compared</span><span class="stat-value" id="sourcesCompared">0</span></div>
-          </div>
-        </div>
-      </div>
-
-      <button id="newAnalysisBtn" class="btn btn-primary res-action-btn" aria-label="Start a new plagiarism analysis">
-      <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12a9 9 0 1 1-9-9"/>
-        <polyline points="21 3 21 9 15 9"/>
-      </svg>
-      <span>New Analysis</span>
-    </button>
-    `;
-    document.getElementById("viewResults").appendChild(teacherView);
+  // Hide dynamic old grid view if present
+  const oldTeacherView = document.getElementById("teacherResultsView");
+  if (oldTeacherView) {
+    oldTeacherView.style.display = "none";
   }
 
-  teacherView.style.display = "grid";
+  // 1. Show & Populate Batch Overview (Classroom Leaderboard)
+  const batchOverview = document.getElementById("batchOverview");
+  if (batchOverview) {
+    batchOverview.style.display = "flex";
+  }
 
-  const sourceList = document.getElementById("sourceList");
-  if (sourceList) {
-    sourceList.innerHTML = "";
+  // 2. Populate Batch KPIs
+  const kpiAvgSim = document.getElementById("kpiAvgSim");
+  const kpiHighestSim = document.getElementById("kpiHighestSim");
+  const kpiFlagged = document.getElementById("kpiFlagged");
+  const kpiClean = document.getElementById("kpiClean");
 
-    results.forEach((result, index) => {
-      const sourceItem = document.createElement("div");
-      const colorClass = `source-${index + 1}`;
-      sourceItem.className = `source-item ${colorClass}`;
-      sourceItem.dataset.studentIndex = index;
+  let totalSim = 0;
+  let maxSim = 0;
+  let flaggedCount = 0;
+  let cleanCount = 0;
 
-      const fileName = result.studentName || `File ${index + 1}`;
-      const matchCount = result.filesecondmatches ? result.filesecondmatches.length : 0;
+  results.forEach(r => {
+    const s = r.roundedscore || 0;
+    totalSim += s;
+    if (s > maxSim) maxSim = s;
+    if (s >= 30) flaggedCount++;
+    if (s < 20) cleanCount++;
+  });
 
-      sourceItem.innerHTML = `
-        <div class="source-icon">${index + 1}</div>
-        <div class="source-info">
-          <div class="source-name" title="${fileName}">${fileName}</div>
-          <div class="source-count">${matchCount} matching sections</div>
-        </div>
+  const avgSim = Math.round(totalSim / (results.length || 1));
+  if (kpiAvgSim) kpiAvgSim.textContent = avgSim + "%";
+  if (kpiHighestSim) kpiHighestSim.textContent = maxSim + "%";
+  if (kpiFlagged) kpiFlagged.textContent = flaggedCount;
+  if (kpiClean) kpiClean.textContent = cleanCount;
+
+  // 3. Populate Top Metrics
+  const resSim = document.getElementById("resSimilarity");
+  if (resSim) countUp(resSim, avgSim);
+
+  const mFiles = document.getElementById("mFiles");
+  if (mFiles) mFiles.textContent = results.length + 1; // 1 teacher + students
+
+  let totalMatchingSections = 0;
+  results.forEach(r => {
+    totalMatchingSections += (r.filesecondmatches ? r.filesecondmatches.length : 0);
+  });
+  const mMatching = document.getElementById("mMatching");
+  if (mMatching) mMatching.textContent = totalMatchingSections;
+
+  // 4. Populate Batch Table
+  const batchTableBody = document.getElementById("batchTableBody");
+  if (batchTableBody) {
+    batchTableBody.innerHTML = "";
+    results.forEach((res, idx) => {
+      const score = res.roundedscore || 0;
+      const riskClass = score >= 50 ? "high" : score >= 20 ? "mid" : "low";
+      const riskLabel = score >= 50 ? "High Risk (>50%)" : score >= 20 ? "Moderate" : "Clean (<20%)";
+      const wordCount = (res.textB || "").trim().split(/\s+/).filter(Boolean).length;
+      const matchCount = res.filesecondmatches ? res.filesecondmatches.length : 0;
+
+      const tr = document.createElement("tr");
+      if (idx === 0) tr.className = "active-row";
+      tr.innerHTML = `
+        <td><strong>#${idx + 1}</strong></td>
+        <td><strong>${escapeHTML(res.studentName || 'Student ' + (idx + 1))}</strong></td>
+        <td>${wordCount} words</td>
+        <td><span class="kpi-val" style="font-size:16px">${score}%</mark></td>
+        <td><span class="risk-badge ${riskClass}">${riskLabel}</mark></td>
+        <td>${matchCount} phrases</td>
+        <td><button type="button" class="btn-inspect" data-idx="${idx}">Inspect</button></td>
       `;
 
-      sourceItem.addEventListener("click", () => {
-        displayStudentDocument(result, index + 1);
-        document.querySelectorAll(".source-item").forEach(item => item.classList.remove("active"));
-        sourceItem.classList.add("active");
+      tr.querySelector(".btn-inspect").addEventListener("click", (e) => {
+        e.stopPropagation();
+        document.querySelectorAll(".batch-table tbody tr").forEach(row => row.classList.remove("active-row"));
+        tr.classList.add("active-row");
+        inspectStudentInPanels(res, idx + 1);
+        const tabs = document.querySelectorAll(".student-tab");
+        if (tabs[idx]) {
+          tabs.forEach(t => t.classList.remove("active"));
+          tabs[idx].classList.add("active");
+        }
+        document.getElementById("comparePanels")?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
-      sourceList.appendChild(sourceItem);
+      tr.addEventListener("click", () => {
+        document.querySelectorAll(".batch-table tbody tr").forEach(row => row.classList.remove("active-row"));
+        tr.classList.add("active-row");
+        inspectStudentInPanels(res, idx + 1);
+        const tabs = document.querySelectorAll(".student-tab");
+        if (tabs[idx]) {
+          tabs.forEach(t => t.classList.remove("active"));
+          tabs[idx].classList.add("active");
+        }
+        document.getElementById("comparePanels")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      batchTableBody.appendChild(tr);
     });
   }
 
-  updateTeacherStats(results);
-
-  if (results.length > 0) {
-    const firstItem = sourceList.querySelector(".source-item");
-    if (firstItem) {
-      firstItem.classList.add("active");
-      displayStudentDocument(results[0], 1);
+  // 5. Populate Student Tabs if multiple students
+  const studentTabsWrap = document.getElementById("studentTabsWrap");
+  const studentTabs = document.getElementById("studentTabs");
+  if (studentTabsWrap && studentTabs) {
+    if (results.length > 1) {
+      studentTabsWrap.style.display = "flex";
+      studentTabs.innerHTML = "";
+      results.forEach((r, idx) => {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "student-tab" + (idx === 0 ? " active" : "");
+        const score = r.roundedscore || 0;
+        const riskClass = score >= 50 ? "high" : score >= 20 ? "mid" : "low";
+        tab.innerHTML = `<span>${escapeHTML(r.studentName || 'Student ' + (idx + 1))}</mark><span class="tab-badge ${riskClass}">${score}%</mark>`;
+        tab.onclick = () => {
+          document.querySelectorAll(".student-tab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          document.querySelectorAll(".batch-table tbody tr").forEach((row, rIdx) => {
+            row.classList.toggle("active-row", rIdx === idx);
+          });
+          inspectStudentInPanels(r, idx + 1);
+          document.getElementById("comparePanels")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+        studentTabs.appendChild(tab);
+      });
+    } else {
+      studentTabsWrap.style.display = "none";
     }
   }
+
+  // 6. CSV Export Button
+  const exportCsvBtn = document.getElementById("exportCsvBtn");
+  if (exportCsvBtn) {
+    exportCsvBtn.onclick = () => {
+      let csv = "Rank,Student Submission,Word Count,Similarity %,Risk Level,Matched Phrases\n";
+      results.forEach((r, idx) => {
+        const score = r.roundedscore || 0;
+        const risk = score >= 50 ? "High Risk" : score >= 20 ? "Moderate" : "Clean";
+        const wordCount = (r.textB || "").trim().split(/\s+/).filter(Boolean).length;
+        const matchCount = r.filesecondmatches ? r.filesecondmatches.length : 0;
+        csv += `${idx + 1},"${(r.studentName || '').replace(/"/g, '""')}",${wordCount},${score}%,${risk},${matchCount}\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "classroom_plagiarism_report.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+  }
+
+  // 7. Print Report Button
+  const printReportBtn = document.getElementById("printReportBtn");
+  if (printReportBtn) {
+    printReportBtn.onclick = () => window.print();
+  }
+
+  // 8. Default Inspection: inspect the first student
+  inspectStudentInPanels(results[0], 1);
 }
 
 function displayStudentDocument(result, colorIndex) {
@@ -960,6 +1075,69 @@ function displayStudentDocument(result, colorIndex) {
   if (docContent && result.textB) {
     docContent.innerHTML = highlightStudentText(result.textB, result.filesecondmatches, colorIndex);
   }
+}
+
+
+function highlightMatchingText(text, matchingGramsSet) {
+  if (!text || text.trim() === "") {
+    return "<p>No content extracted.</p>";
+  }
+
+  if (!matchingGramsSet || (matchingGramsSet.size === 0 && (!Array.isArray(matchingGramsSet) || matchingGramsSet.length === 0))) {
+    return "<p>" + escapeHTML(text).replace(/\n+/g, "</p><p>") + "</p>";
+  }
+
+  const set = (matchingGramsSet instanceof Set) ? matchingGramsSet : new Set(matchingGramsSet);
+
+  const paragraphs = text.split(/\n+/);
+  let html = "";
+
+  for (let p = 0; p < paragraphs.length; p++) {
+    const para = paragraphs[p].trim();
+    if (!para) continue;
+
+    const words = para.split(/\s+/);
+    if (words.length < 4) {
+      html += `<p>${escapeHTML(para)}</p>`;
+      continue;
+    }
+
+    const isMatched = new Array(words.length).fill(false);
+
+    // Sliding 4-gram match detector
+    for (let i = 0; i <= words.length - 4; i++) {
+      const gram = words.slice(i, i + 4).map(w => w.toLowerCase().replace(/[^a-z0-9]/g, "")).join(" ");
+      if (set.has(gram)) {
+        isMatched[i] = true;
+        isMatched[i + 1] = true;
+        isMatched[i + 2] = true;
+        isMatched[i + 3] = true;
+      }
+    }
+
+    let paraHtml = "<p>";
+    let inHighlight = false;
+
+    for (let i = 0; i < words.length; i++) {
+      if (isMatched[i] && !inHighlight) {
+        paraHtml += '<mark class="hl match">';
+        inHighlight = true;
+      } else if (!isMatched[i] && inHighlight) {
+        paraHtml += "</mark>";
+        inHighlight = false;
+      }
+      paraHtml += escapeHTML(words[i]) + " ";
+    }
+
+    if (inHighlight) {
+      paraHtml += "</mark>";
+    }
+
+    paraHtml = paraHtml.trimEnd() + "</p>";
+    html += paraHtml;
+  }
+
+  return html || "<p>No content extracted.</p>";
 }
 
 function highlightStudentText(studentText, matches, colorIndex) {
@@ -1002,7 +1180,7 @@ function highlightStudentText(studentText, matches, colorIndex) {
       html += escapeHTML(studentText.substring(cursor, interval.start));
     }
 
-    html += `<span class="highlight source-${colorIndex}">${escapeHTML(interval.text)}</span>`;
+    html += `<mark class="hl match">${escapeHTML(interval.text)}</mark>`;
     cursor = interval.end;
   }
 
@@ -1070,7 +1248,7 @@ function highlightMatches(text, matches) {
     const interval = intervals[i];
     if (interval.start < cursor) continue;
     html += escapeHTML(text.slice(cursor, interval.start));
-    html += '<span class="highlight-match">' + escapeHTML(text.slice(interval.start, interval.end)) + "</span>";
+    html += '<mark class="hl match">' + escapeHTML(text.slice(interval.start, interval.end)) + "</mark>";
     cursor = interval.end;
   }
   html += escapeHTML(text.slice(cursor));
@@ -1166,15 +1344,147 @@ export function reconstructMatchesFromGrams(textA, textB, commonGramsSet, gramSi
   return { matchesA, matchesB };
 }
 
+
+let currentActiveMatchIdx = -1;
+function inspectStudentInPanels(result, colorIndex) {
+  const comparePanels = document.getElementById("comparePanels");
+  const resPair = document.getElementById("resPair");
+  const pairLeft = document.getElementById("pairLeft");
+  const pairRight = document.getElementById("pairRight");
+  const panelAName = document.getElementById("panelAName");
+  const panelBName = document.getElementById("panelBName");
+  const panelABody = document.getElementById("panelABody");
+  const panelBBody = document.getElementById("panelBBody");
+  const panelAFmt = document.getElementById("panelAFmt");
+  const panelBFmt = document.getElementById("panelBFmt");
+
+  if (comparePanels) comparePanels.style.display = "grid";
+  if (resPair) resPair.style.display = "flex";
+
+  const tName = result.teacherName || (result.filenames && result.filenames[0]) || "Teacher Reference";
+  const sName = result.studentName || (result.filenames && result.filenames[1]) || "Student Assignment";
+  if (pairLeft) pairLeft.textContent = tName;
+  if (pairRight) pairRight.textContent = sName;
+  if (panelAName) panelAName.textContent = tName;
+  if (panelBName) panelBName.textContent = sName;
+
+  if (panelAFmt) panelAFmt.textContent = (tName.split(".").pop() || "TXT").toUpperCase();
+  if (panelBFmt) panelBFmt.textContent = (sName.split(".").pop() || "TXT").toUpperCase();
+
+  // Highlighting: use sliding 4-gram matching if available, fallback to intervals
+  if (panelABody) {
+    if (result.commonGramsSet && (result.commonGramsSet.size > 0 || (Array.isArray(result.commonGramsSet) && result.commonGramsSet.length > 0))) {
+      panelABody.innerHTML = highlightMatchingText(result.textA, result.commonGramsSet);
+    } else {
+      panelABody.innerHTML = highlightMatches(result.textA, result.filefirstmatches || []);
+    }
+  }
+  if (panelBBody) {
+    if (result.commonGramsSet && (result.commonGramsSet.size > 0 || (Array.isArray(result.commonGramsSet) && result.commonGramsSet.length > 0))) {
+      panelBBody.innerHTML = highlightMatchingText(result.textB, result.commonGramsSet);
+    } else {
+      panelBBody.innerHTML = highlightMatches(result.textB, result.filesecondmatches || []);
+    }
+  }
+
+  setupPanelMatchNavigation();
+}
+
+function setupPanelMatchNavigation() {
+  const prevBtn = document.getElementById("prevMatchBtn");
+  const nextBtn = document.getElementById("nextMatchBtn");
+  const counter = document.getElementById("matchCounter");
+  const matchNavInfo = document.getElementById("matchNavInfo");
+  const matchNavBar = document.getElementById("matchNavBar");
+  const syncToggle = document.getElementById("syncScrollToggle");
+  const panelABody = document.getElementById("panelABody");
+  const panelBBody = document.getElementById("panelBBody");
+
+  const marksB = panelBBody ? panelBBody.querySelectorAll(".hl.match") : [];
+  const marksA = panelABody ? panelABody.querySelectorAll(".hl.match") : [];
+  const totalMatches = marksB.length > 0 ? marksB.length : marksA.length;
+
+  if (matchNavBar) matchNavBar.style.display = totalMatches > 0 ? "flex" : "none";
+  if (matchNavInfo) {
+    matchNavInfo.textContent = totalMatches > 0
+      ? `${totalMatches} matching phrase section${totalMatches === 1 ? '' : 's'} detected`
+      : "No matching phrases detected";
+  }
+  if (counter) counter.textContent = totalMatches > 0 ? `1 / ${totalMatches}` : "0 / 0";
+
+  currentActiveMatchIdx = 0;
+
+  function scrollToCurrentMatch() {
+    if (totalMatches <= 0) return;
+
+    // Clear previous focus
+    if (panelABody) panelABody.querySelectorAll(".hl.match.focused").forEach(m => m.classList.remove("focused"));
+    if (panelBBody) panelBBody.querySelectorAll(".hl.match.focused").forEach(m => m.classList.remove("focused"));
+
+    if (marksB[currentActiveMatchIdx]) {
+      marksB[currentActiveMatchIdx].classList.add("focused");
+      marksB[currentActiveMatchIdx].scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    if (marksA[currentActiveMatchIdx]) {
+      marksA[currentActiveMatchIdx].classList.add("focused");
+      marksA[currentActiveMatchIdx].scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    if (counter) counter.textContent = `${currentActiveMatchIdx + 1} / ${totalMatches}`;
+    if (prevBtn) prevBtn.disabled = totalMatches <= 1;
+    if (nextBtn) nextBtn.disabled = totalMatches <= 1;
+  }
+
+  if (prevBtn) {
+    prevBtn.disabled = totalMatches <= 1;
+    prevBtn.onclick = () => {
+      if (totalMatches <= 0) return;
+      currentActiveMatchIdx = (currentActiveMatchIdx - 1 + totalMatches) % totalMatches;
+      scrollToCurrentMatch();
+    };
+  }
+
+  if (nextBtn) {
+    nextBtn.disabled = totalMatches <= 1;
+    nextBtn.onclick = () => {
+      if (totalMatches <= 0) return;
+      currentActiveMatchIdx = (currentActiveMatchIdx + 1) % totalMatches;
+      scrollToCurrentMatch();
+    };
+  }
+
+  if (syncToggle && panelABody && panelBBody) {
+    let isSyncing = false;
+    panelABody.onscroll = () => {
+      if (!syncToggle.checked || isSyncing) return;
+      isSyncing = true;
+      const pct = panelABody.scrollTop / (panelABody.scrollHeight - panelABody.clientHeight || 1);
+      panelBBody.scrollTop = pct * (panelBBody.scrollHeight - panelBBody.clientHeight);
+      setTimeout(() => { isSyncing = false; }, 40);
+    };
+    panelBBody.onscroll = () => {
+      if (!syncToggle.checked || isSyncing) return;
+      isSyncing = true;
+      const pct = panelBBody.scrollTop / (panelBBody.scrollHeight - panelBBody.clientHeight || 1);
+      panelABody.scrollTop = pct * (panelABody.scrollHeight - panelABody.clientHeight);
+      setTimeout(() => { isSyncing = false; }, 40);
+    };
+  }
+
+  // Scroll to first match initially
+  if (totalMatches > 0) {
+    scrollToCurrentMatch();
+  }
+}
 async function loadLastSessionstudents() {
 
-  const token=localStorage.getItem("token");
+  const token = localStorage.getItem("token");
 
 
   try {
     // const response = await fetch(`https://checkassign-assignment-plagiarism.onrender.com/fileresult?email=${encodeURIComponent(getemail)}`);
-    const response=await fetch(
-      "http://localhost:8005/fileresult",{
+    const response = await fetch(
+      "http://localhost:8005/fileresult", {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`
