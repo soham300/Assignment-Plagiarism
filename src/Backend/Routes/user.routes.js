@@ -2,7 +2,7 @@ const express=require("express")
 
 const router=express.Router()
 const {middleware,getemailfromtoken}=require("../Middleware/jsonwebtoken")
-const {createuser,getuserforlogin,getUsernameByEmail}=require("../controllers/usercontrollers")
+const {createuser,getuserforlogin,getUsernameByEmail}=require("../Controllers/usercontrollers")
 
 router.post("/users",createuser)
 router.post("/users/login",getuserforlogin)

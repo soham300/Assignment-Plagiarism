@@ -8,7 +8,7 @@ const {
     updateStudentReview,
     renameSession,
     deleteSession,
-} = require("../controllers/fileresultcontroller")
+} = require("../Controllers/fileresultcontroller")
 
 fileresultrouter.get("/fileresult",middleware,getemailfromtoken,getfileresult)
 fileresultrouter.post("/fileresult",createfileresult)

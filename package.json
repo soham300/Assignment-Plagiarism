@@ -19,7 +19,7 @@
     "nodemon": "^3.1.14"
   },
   "description": "The landing page introduces AssignCheck and its plagiarism detection capabilities.",
-  "main": "node server.js",
+  "main": "server.js",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/soham300/Assignment-Plagiarism.git"

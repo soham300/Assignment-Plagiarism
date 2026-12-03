@@ -9,7 +9,7 @@ const {
     getReferences,
     saveReference,
     deleteReference,
-} = require("../controllers/filecontroller")
+} = require("../Controllers/filecontroller")
 
 const {middleware,getemailfromtoken}=require("../Middleware/jsonwebtoken")
 
