@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Assets/Screenshots/banner.jpg" alt="AssignCheck — Classroom Plagiarism & Similarity Platform" width="100%" />
+<img src="docs/screenshots/banner.jpg" alt="AssignCheck — Classroom Plagiarism & Similarity Platform" width="100%" />
 
 <br/><br/>
 
@@ -25,7 +25,7 @@
 ## How It Works
 
 <div align="center">
-  <img src="Assets/Screenshots/how_it_works.jpg" alt="How AssignCheck Works" width="92%" />
+  <img src="docs/screenshots/how_it_works.jpg" alt="How AssignCheck Works" width="92%" />
 </div>
 
 1. **Upload or Paste** — Drag and drop `.pdf`, `.docx`, `.pptx`, or `.txt` files (including folders), or switch to **Paste Text** for instant checks. Scanned PDFs with minimal text layers trigger an extraction warning.
@@ -43,11 +43,11 @@
   <tr>
     <td width="50%" align="center">
       <b>Light Theme</b><br/>
-      <img src="Assets/Screenshots/home_light.png" alt="AssignCheck Home Light Mode" width="100%" />
+      <img src="docs/screenshots/home_light.png" alt="AssignCheck Home Light Mode" width="100%" />
     </td>
     <td width="50%" align="center">
       <b>Dark Theme</b><br/>
-      <img src="Assets/Screenshots/home_dark.png" alt="AssignCheck Home Dark Mode" width="100%" />
+      <img src="docs/screenshots/home_dark.png" alt="AssignCheck Home Dark Mode" width="100%" />
     </td>
   </tr>
 </table>
@@ -55,14 +55,23 @@
 ### Batch Analyzer, Paste Mode & Academic Exclusions
 
 <div align="center">
-  <img src="Assets/Screenshots/check_workspace.png" alt="AssignCheck Upload, Paste Text, and Exclusions Workspace" width="92%" />
+  <img src="docs/screenshots/check_workspace.png" alt="AssignCheck Upload, Paste Text, and Exclusions Workspace" width="92%" />
 </div>
 
-### Teacher Classroom Grid Dashboard
+### Teacher Classroom Grid Dashboard — Cards & Table Views
 
-<div align="center">
-  <img src="Assets/Screenshots/report_teacher_grid.png" alt="Teacher Classroom Grid Dashboard" width="92%" />
-</div>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <b>Cards Grid & Risk Distribution</b><br/>
+      <img src="docs/screenshots/report_teacher_grid.png" alt="Teacher Classroom Grid Dashboard" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <b>Sortable Table & Verdict Review</b><br/>
+      <img src="docs/screenshots/report_table_view.png" alt="Classroom Report Table View and Verdicts" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ### Chunk Heatmap (Dark Mode) & Peer Cross-Check Matrix
 
@@ -70,11 +79,11 @@
   <tr>
     <td width="50%" align="center">
       <b>Chunk Heatmap & Verdict Bar (Dark Mode)</b><br/>
-      <img src="Assets/Screenshots/report_heatmap_dark.png" alt="Chunk Heatmap and Teacher Verdicts in Dark Mode" width="100%" />
+      <img src="docs/screenshots/report_heatmap_dark.png" alt="Chunk Heatmap and Teacher Verdicts in Dark Mode" width="100%" />
     </td>
     <td width="50%" align="center">
       <b>Student × Student Peer Cross-Check</b><br/>
-      <img src="Assets/Screenshots/report_peer_matrix.png" alt="Peer Cross-Check Collusion Matrix" width="100%" />
+      <img src="docs/screenshots/report_peer_matrix.png" alt="Peer Cross-Check Collusion Matrix" width="100%" />
     </td>
   </tr>
 </table>
@@ -82,8 +91,23 @@
 ### Side-by-Side Phrase Inspector & Navigator
 
 <div align="center">
-  <img src="Assets/Screenshots/report_diff_highlights.png" alt="Side-by-Side Highlighted Diff and Phrase Navigator" width="92%" />
+  <img src="docs/screenshots/report_diff_highlights.png" alt="Side-by-Side Highlighted Diff and Phrase Navigator" width="92%" />
 </div>
+
+### Session History & Profile Dashboard
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <b>Analysis History (Search, Filter, Rename & Delete)</b><br/>
+      <img src="docs/screenshots/history_sessions.png" alt="Analysis History Session Management" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <b>Profile & Uploaded Files (Dark Mode)</b><br/>
+      <img src="docs/screenshots/profile_dark.png" alt="Profile Dashboard in Dark Mode" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -119,11 +143,16 @@ Assignment-Plagiarism/
 ├── server.js                              # Express API server & React dist static host
 ├── package.json                           # Root scripts & backend dependencies
 ├── .env.example                           # Environment variable template
-├── Assets/
-│   └── Screenshots/                       # README banner, workflow diagram & UI captures
+├── .gitignore                             # Clean Node / Vite / environment ignore rules
+├── docs/
+│   └── screenshots/                       # README banner, workflow diagram & UI captures
 └── src/
     ├── Backend/
     │   ├── Config/db.js                   # Mongoose connection (MONGO_URI / MONGODB_URI)
+    │   ├── Controllers/                   # Request handlers (auth, vault/refs, results/reviews)
+    │   │   ├── usercontrollers.js
+    │   │   ├── filecontroller.js
+    │   │   └── fileresultcontroller.js
     │   ├── Middleware/
     │   │   ├── jsonwebtoken.js            # JWT verification & email extraction
     │   │   └── passwordhash.js            # bcrypt password hashing helpers
@@ -131,14 +160,10 @@ Assignment-Plagiarism/
     │   │   ├── usermodels.js              # User accounts schema
     │   │   ├── filemodel.js               # Stored file chunks vault & reusable references
     │   │   └── fileresultmodel.js         # Analysis sessions, thresholds & teacher reviews
-    │   ├── Routes/
-    │   │   ├── user.routes.js             # Auth & profile routes
-    │   │   ├── file.routes.js             # Vault filedata & teacher reference library routes
-    │   │   └── file.result.routes.js      # Results, reviews & session rename/delete routes
-    │   └── controllers/
-    │       ├── usercontrollers.js
-    │       ├── filecontroller.js
-    │       └── fileresultcontroller.js
+    │   └── Routes/
+    │       ├── user.routes.js             # Auth & profile routes
+    │       ├── file.routes.js             # Vault filedata & teacher reference library routes
+    │       └── file.result.routes.js      # Results, reviews & session rename/delete routes
     └── Frontend/
         ├── package.json                   # Frontend dependencies & Vite scripts
         ├── vite.config.js                 # Dev server & /api proxy configuration

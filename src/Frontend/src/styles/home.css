@@ -2,7 +2,7 @@
    HOME PAGE STYLES (Scoped under .home-page where shared names exist)
    ========================================================================== */
 .home-page .section {
-  padding: 120px 0;
+  padding: 92px 0;
 }
 
 .home-page .section-alt {
@@ -15,7 +15,7 @@
 
 .home-page .sec-head {
   max-width: 720px;
-  margin: 0 auto 72px;
+  margin: 0 auto 56px;
   text-align: center;
 }
 
@@ -68,7 +68,7 @@
 
 /* HERO */
 .hero {
-  padding: 160px 0 120px;
+  padding: 108px 0 80px;
   position: relative;
   overflow: hidden;
   background:
@@ -109,7 +109,7 @@
   border: 1.5px solid var(--line);
   padding: 8px 14px;
   border-radius: 99px;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -207,8 +207,8 @@
 .hero-stats {
   display: flex;
   gap: 40px;
-  margin-top: 48px;
-  padding-top: 40px;
+  margin-top: 32px;
+  padding-top: 28px;
   border-top: 1px solid var(--line);
 }
 
@@ -2692,10 +2692,10 @@
 
 @media (max-width: 768px) {
   .home-page .section {
-    padding: 80px 0;
+    padding: 68px 0;
   }
   .hero {
-    padding: 130px 0 80px;
+    padding: 96px 0 64px;
   }
   .features-grid {
     grid-template-columns: 1fr;
@@ -2713,7 +2713,7 @@
 
 @media (max-width: 680px) {
   .hero {
-    padding: 110px 0 64px;
+    padding: 90px 0 56px;
   }
   .hero-copy h1 {
     font-size: 2.4rem;
