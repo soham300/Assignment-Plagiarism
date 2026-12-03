@@ -13,11 +13,12 @@ const createuser=async (req,res)=>{
                     message: "Please fill all required fields."
                 });
         }
+        const normalizedEmail = String(email).trim().toLowerCase();
         const hashedPassword = await hashpassword(password);
 
         const std=await user.create({
             username:username,
-            email:email,
+            email:normalizedEmail,
             password:hashedPassword
         });
 
@@ -26,7 +27,11 @@ const createuser=async (req,res)=>{
         // console.log(std);
         res.send({
             "message":"user saved succesufully",
-            "user":std
+            "user":{
+                id: std._id,
+                username: std.username,
+                email: std.email
+            }
         })
     }
     catch(error){
@@ -47,10 +52,10 @@ const createuser=async (req,res)=>{
 const getuserforlogin=async (req,res)=>{
     try{
         const {email,password}=req.body;
-        
+        const normalizedEmail = String(email || "").trim().toLowerCase();
 
         // const email=req.query.email;
-        const data=await user.findOne({email});
+        const data=await user.findOne({email: normalizedEmail});
         // console.log(data)
         if (!data) {
             return res.status(401).json({
@@ -98,7 +103,7 @@ const getuserforlogin=async (req,res)=>{
 
 const getUsernameByEmail = async (req, res) => {
   try {
-    const foundUser = await user.findById(req.userId)
+    const foundUser = await user.findById(req.userId).select("-password")
     if (!foundUser) {
       return res.status(404).json({
         message: "User not found"

@@ -14,12 +14,29 @@ const fileScema=new mongooes.Schema({
         {
             filename:String,
             filesize:Number,
+            uploadedAt:{
+                type:Date,
+                default:Date.now
+            },
             chunks:[
                 {
                     text:String,
                     grams:[String]
                 }
             ]
+        }
+    ],
+
+    references:[
+        {
+            title:String,
+            filename:String,
+            text:String,
+            wordCount:Number,
+            savedAt:{
+                type:Date,
+                default:Date.now
+            }
         }
     ]
 

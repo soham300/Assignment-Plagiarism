@@ -1,6 +1,7 @@
 const mongoes = require("mongoose");
 require("dotenv").config();
-const connections = mongoes.connect(process.env.MONGO_URI);
+const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
+const connections = mongoes.connect(mongoUri);
 connections.connection = connections;
 connections.connections = connections;
 module.exports = connections;

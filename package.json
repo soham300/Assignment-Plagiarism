@@ -2,7 +2,11 @@
   "name": "assignment-plagiarism",
   "version": "1.0.0",
   "scripts": {
-    "start": "nodemon server.js"
+    "start": "nodemon server.js",
+    "dev:backend": "nodemon server.js",
+    "dev:frontend": "npm --prefix src/Frontend run dev",
+    "build:frontend": "npm --prefix src/Frontend run build",
+    "install:frontend": "npm --prefix src/Frontend install"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

@@ -107,4 +107,94 @@ const updatefiledata = async (req, res) => {
     }
 };
 
-module.exports = { createfiledata ,updatefiledata};
+const getfiledata = async (req, res) => {
+    try {
+        if (!req.email) {
+            return res.status(400).json({
+                message: "Email was not found in the request"
+            });
+        }
+
+        const data = await filedata.find({ email: req.email });
+        return res.status(200).json(data);
+    } catch (error) {
+        console.error("Get filedata error:", error);
+        return res.status(500).json({
+            message: "Failed to fetch file data"
+        });
+    }
+};
+
+const getReferences = async (req, res) => {
+    try {
+        if (!req.email) {
+            return res.status(400).json({ message: "Email was not found in the request" });
+        }
+        const doc = await filedata.findOne({ email: req.email }, { references: 1 });
+        return res.status(200).json({ references: Array.isArray(doc?.references) ? doc.references : [] });
+    } catch (error) {
+        console.error("Get references error:", error);
+        return res.status(500).json({ message: "Failed to fetch saved references" });
+    }
+};
+
+const saveReference = async (req, res) => {
+    try {
+        if (!req.email) {
+            return res.status(400).json({ message: "Email was not found in the request" });
+        }
+        const { title, filename, text, wordCount } = req.body || {};
+        if (!text || typeof text !== "string" || !text.trim()) {
+            return res.status(400).json({ message: "Reference text is required" });
+        }
+        const entry = {
+            title: String(title || filename || "Saved Reference").trim().slice(0, 120),
+            filename: String(filename || "reference.txt").trim(),
+            text,
+            wordCount: Number(wordCount || text.trim().split(/\s+/).length),
+            savedAt: new Date()
+        };
+        const updated = await filedata.findOneAndUpdate(
+            { email: req.email },
+            {
+                $setOnInsert: { email: req.email, filedetails: [] },
+                $push: { references: entry }
+            },
+            { returnDocument: "after", runValidators: true, upsert: true }
+        );
+        return res.status(200).json({ references: updated?.references || [] });
+    } catch (error) {
+        console.error("Save reference error:", error);
+        return res.status(500).json({ message: "Failed to save reference" });
+    }
+};
+
+const deleteReference = async (req, res) => {
+    try {
+        if (!req.email) {
+            return res.status(400).json({ message: "Email was not found in the request" });
+        }
+        const { refId } = req.params;
+        if (!refId) {
+            return res.status(400).json({ message: "Reference ID is required" });
+        }
+        const updated = await filedata.findOneAndUpdate(
+            { email: req.email },
+            { $pull: { references: { _id: refId } } },
+            { returnDocument: "after" }
+        );
+        return res.status(200).json({ references: updated?.references || [] });
+    } catch (error) {
+        console.error("Delete reference error:", error);
+        return res.status(500).json({ message: "Failed to delete reference" });
+    }
+};
+
+module.exports = {
+    createfiledata,
+    updatefiledata,
+    getfiledata,
+    getReferences,
+    saveReference,
+    deleteReference,
+};

@@ -1,5 +1,6 @@
 # 1. Ignore standard environment/package folders
 node_modules/
+dist/
 package-lock.json
 package.json
 
