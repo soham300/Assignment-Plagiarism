@@ -1,384 +1,271 @@
 <div align="center">
 
-<img src="Assets/Screenshots/banner.jpg" alt="AssignCheck Banner" width="100%" />
-
-<br/>
-
-<!-- Animated Typing -->
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=4F46E5&center=true&vCenter=true&random=false&width=600&lines=Detect+Similarity.;Evaluate+Smarter.;Not+Harder.;AssignCheck+%E2%80%94+Academic+Integrity+Tool" alt="Typing SVG" />
-</a>
+<img src="Assets/Screenshots/banner.jpg" alt="AssignCheck — Classroom Plagiarism & Similarity Platform" width="100%" />
 
 <br/><br/>
 
-<!-- Badges Row 1 -->
-[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Visit%20App-4f46e5?style=for-the-badge&labelColor=1e1b4b)](https://assignment-plagarism-2.onrender.com)
-[![GitHub Stars](https://img.shields.io/github/stars/yashika-34/Assignment-Plagarism?style=for-the-badge&color=f59e0b&labelColor=1e1b4b&logo=github)](https://github.com/yashika-34/Assignment-Plagarism/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/yashika-34/Assignment-Plagarism?style=for-the-badge&color=7c3aed&labelColor=1e1b4b&logo=github)](https://github.com/yashika-34/Assignment-Plagarism/forks)
-
-<br/>
-
-<!-- Badges Row 2 -->
+[![Repo](https://img.shields.io/badge/GitHub-Assignment--Plagiarism-4f46e5?style=for-the-badge&logo=github)](https://github.com/soham300/Assignment-Plagiarism)
+[![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=0b1020)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-6-646cff?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
-[![Express](https://img.shields.io/badge/Express-5.x-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://mongodb.com/atlas)
-[![JWT](https://img.shields.io/badge/JWT-Auth-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)](https://jwt.io)
-[![Render](https://img.shields.io/badge/Deployed-Render-46e3b7?style=flat-square&logo=render&logoColor=white)](https://render.com)
-[![Tests](https://img.shields.io/badge/Tests-60%20Passing-22c55e?style=flat-square&logo=checkmarx&logoColor=white)](./tests)
-[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-ff69b4?style=flat-square)](https://github.com/yashika-34/Assignment-Plagarism/pulls)
+[![Express](https://img.shields.io/badge/Express-5-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%209-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com)
+[![jsPDF](https://img.shields.io/badge/Export-Vector%20PDF-ef4444?style=flat-square)](https://github.com/parallax/jsPDF)
+[![Theme](https://img.shields.io/badge/Theme-Light%20%26%20Dark-818cf8?style=flat-square)](#screenshots)
 
 <br/>
 
-> **The most transparent plagiarism checker built for classrooms.**  
-> Compare student submissions, match against teacher references, and see **exactly what matched** — backed by evidence, not black boxes.
-
-<br/>
-
-[**🚀 Try Live Demo**](https://assignment-plagarism-2.onrender.com) &nbsp;·&nbsp; [**📖 Documentation**](#-local-setup) &nbsp;·&nbsp; [**🐛 Report Bug**](https://github.com/yashika-34/Assignment-Plagarism/issues) &nbsp;·&nbsp; [**✨ Request Feature**](https://github.com/yashika-34/Assignment-Plagarism/issues)
+> **Transparent plagiarism and similarity analysis built for classrooms.**  
+> Parse PDF, DOCX, PPTX, TXT, or pasted text locally in the browser, run configurable N-gram Jaccard analysis with academic exclusions, review entire classes through interactive grids and heatmaps, and export vector PDF or CSV reports.
 
 </div>
 
 ---
 
-## 📸 Screenshots
+## How It Works
 
 <div align="center">
+  <img src="Assets/Screenshots/how_it_works.jpg" alt="How AssignCheck Works" width="92%" />
+</div>
 
-### 🏠 Landing Page
-<img src="Assets/Screenshots/home.jpeg" alt="Home Page" width="90%" style="border-radius:12px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);" />
+1. **Upload or Paste** — Drag and drop `.pdf`, `.docx`, `.pptx`, or `.txt` files (including folders), or switch to **Paste Text** for instant checks. Scanned PDFs with minimal text layers trigger an extraction warning.
+2. **Filter & Tune** — Choose **Student vs Student** (`2+` peer comparison) or **Teacher vs Student** (`1-to-N` classroom batch). Configure `3 / 4 / 6`-gram sensitivity, `25`-word chunk overlap, quote/bibliography/question-template exclusions, and custom risk cutoffs.
+3. **Engine & Vault** — Client-side symmetric chunked Jaccard analysis computes similarity scores, chunk-by-chunk overlap matrices, and optional cross-checks against previously uploaded documents in your MongoDB vault.
+4. **Grid Review & Export** — Explore **Cards Grid**, **Table View**, **Chunk Heatmap**, and **Peer Cross-Check Matrix**, save verdicts and teacher remarks, jump through matched phrases side-by-side, and export **Vector PDF** or **CSV**.
 
-<br/><br/>
+---
 
-### 📤 Upload & Compare
+## Screenshots
+
+### Landing Page — Light & Dark Mode
 
 <table>
-<tr>
-<td width="50%">
-<b>Student vs Student Mode</b><br/>
-<img src="Assets/Screenshots/studentstudent.jpeg" alt="Student vs Student" width="100%" />
-</td>
-<td width="50%">
-<b>Teacher vs Student Mode</b><br/>
-<img src="Assets/Screenshots/teacherstudent.jpeg" alt="Teacher vs Student" width="100%" />
-</td>
-</tr>
+  <tr>
+    <td width="50%" align="center">
+      <b>Light Theme</b><br/>
+      <img src="Assets/Screenshots/home_light.png" alt="AssignCheck Home Light Mode" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <b>Dark Theme</b><br/>
+      <img src="Assets/Screenshots/home_dark.png" alt="AssignCheck Home Dark Mode" width="100%" />
+    </td>
+  </tr>
 </table>
 
-<br/>
+### Batch Analyzer, Paste Mode & Academic Exclusions
 
-### 📊 Analysis Results — Side-by-Side Diff View
-<img src="Assets/Screenshots/result.jpeg" alt="Results" width="90%" />
+<div align="center">
+  <img src="Assets/Screenshots/check_workspace.png" alt="AssignCheck Upload, Paste Text, and Exclusions Workspace" width="92%" />
+</div>
 
-<br/><br/>
+### Teacher Classroom Grid Dashboard
 
-### 📚 History &nbsp;&nbsp;&nbsp; 👤 Profile Dashboard
+<div align="center">
+  <img src="Assets/Screenshots/report_teacher_grid.png" alt="Teacher Classroom Grid Dashboard" width="92%" />
+</div>
+
+### Chunk Heatmap (Dark Mode) & Peer Cross-Check Matrix
 
 <table>
-<tr>
-<td width="50%">
-<img src="Assets/Screenshots/history.jpeg" alt="History" width="100%" />
-</td>
-<td width="50%">
-<img src="Assets/Screenshots/profile.jpeg" alt="Profile" width="100%" />
-</td>
-</tr>
+  <tr>
+    <td width="50%" align="center">
+      <b>Chunk Heatmap & Verdict Bar (Dark Mode)</b><br/>
+      <img src="Assets/Screenshots/report_heatmap_dark.png" alt="Chunk Heatmap and Teacher Verdicts in Dark Mode" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <b>Student × Student Peer Cross-Check</b><br/>
+      <img src="Assets/Screenshots/report_peer_matrix.png" alt="Peer Cross-Check Collusion Matrix" width="100%" />
+    </td>
+  </tr>
 </table>
 
+### Side-by-Side Phrase Inspector & Navigator
+
+<div align="center">
+  <img src="Assets/Screenshots/report_diff_highlights.png" alt="Side-by-Side Highlighted Diff and Phrase Navigator" width="92%" />
 </div>
 
 ---
 
-## ⚙️ How It Works
+## Features
 
-<div align="center">
-<img src="Assets/Screenshots/how_it_works.jpg" alt="How AssignCheck Works" width="85%" />
-</div>
-
----
-
-## ✨ Features
-
-<div align="center">
-
-| 🔍 Core Detection | 📊 Reporting | 🔐 Security |
+| Document Input & Parsing | Similarity Engine & Controls | Classroom Reporting & Management |
 |:---|:---|:---|
-| Student ↔ Student pairwise | Side-by-side diff viewer | JWT Bearer authentication |
-| Teacher → Student evaluation | Color-coded text highlights | bcrypt password hashing |
-| Classroom batch mode (N files) | Downloadable PDF report | Role-based access control |
-| Symmetric Jaccard algorithm | 🎖️ Originality certificate + QR | Rate limiting (30 req/15min) |
-| Typo-tolerant fuzzy matching | Analysis history per user | Server-side score validation |
-| Peer collusion matrix | Profile stats dashboard | XSS-safe DOM rendering |
-
-</div>
+| `.pdf` text extraction (`pdfjs-dist`) | Strict (`3`-gram), Balanced (`4`-gram), Exact (`6`-gram) | **4 Grid Views**: Cards, Table, Chunk Heatmap, Peer Matrix |
+| `.docx` parsing (`mammoth`) | Optional `25`-word sliding chunk overlap | Live search, risk-tier filter pills & multi-column sorting |
+| `.pptx` slide text parsing (`jszip`) | Exclude `"quoted text"` & bibliography sections | Persistent teacher verdicts (`Cleared`, `Reviewed`, `Flagged`) & notes |
+| `.txt`, `.md`, `.csv` & direct **Paste Text** | Exclude boilerplate question-paper templates | Synchronized side-by-side diff with **Phrase Navigator** |
+| Scanned PDF low-text detection banner | Customizable Moderate / High risk `%` cutoffs | Direct multi-page **Download PDF** (`jspdf`) & **CSV** export |
+| Reusable **Teacher Reference Library** | **Vault Cross-Check** against past uploads | Session History rename, delete, search, plus **Light / Dark Mode** |
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-<div align="center">
-
-### Frontend
-[![HTML5](https://skillicons.dev/icons?i=html)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://skillicons.dev/icons?i=css)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://skillicons.dev/icons?i=js)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-
-### Backend & Database
-[![Node.js](https://skillicons.dev/icons?i=nodejs)](https://nodejs.org)
-[![Express](https://skillicons.dev/icons?i=express)](https://expressjs.com)
-[![MongoDB](https://skillicons.dev/icons?i=mongodb)](https://mongodb.com)
-
-### Tools & Deploy
-[![GitHub](https://skillicons.dev/icons?i=github)](https://github.com)
-[![Render](https://skillicons.dev/icons?i=cloudflare)](https://render.com)
-
-</div>
-
-<br/>
-
-<details>
-<summary><b>📦 Full dependency list</b></summary>
-
-<br/>
-
-| Package | Version | Purpose |
-|---|---|---|
-| `express` | 5.x | REST API server |
-| `mongoose` | 9.x | MongoDB ORM |
-| `bcrypt` | 6.x | Password hashing |
-| `jsonwebtoken` | 9.x | JWT authentication |
-| `express-rate-limit` | 8.x | Brute-force protection |
-| `dotenv` | 18.x | Environment variables |
-| `nspell` | 2.x | Spell check engine |
-| `dictionary-en` | 4.x | English word dictionary |
-
-</details>
+| Layer | Technologies |
+|:---|:---|
+| **Frontend** | React `19`, React Router DOM `7`, Vite `6` |
+| **Parsing & Export** | `pdfjs-dist` (`4.10`), `mammoth` (`1.8`), `jszip` (`3.10`), `jspdf` (`4.2`) |
+| **Backend** | Node.js `18+`, Express `5`, Mongoose `9`, `dotenv`, `cors` |
+| **Authentication** | JWT Bearer tokens (`jsonwebtoken`), password hashing (`bcrypt`) |
+| **Database** | MongoDB (local or MongoDB Atlas) |
 
 ---
 
-## 📂 Project Structure
-
-<details>
-<summary><b>🗂️ Click to expand full file tree</b></summary>
+## Project Structure
 
 ```text
 Assignment-Plagiarism/
-│
-├── 📄 server.js                        # Express bootstrap (< 70 lines)
-├── 📄 render.yaml                      # Render.com auto-deploy config
-├── 📄 package.json                     # Scripts & dependencies
-│
-├── 📁 src/Backend/
-│   ├── Config/db.js                    # MongoDB Atlas connection
-│   ├── Controllers/                    # MVC: api, auth, reports, filedata, users
-│   ├── Middleware/                     # JWT auth, rate limiter
-│   ├── Models/                         # Mongoose: User, Report, FileData
-│   ├── Routes/                         # Express route registration
-│   └── Services/
-│       ├── plagiarismEngine.js         # ⭐ Jaccard + fuzzy typo alignment
-│       └── spellCheckService.js        # Server-side spell checker
-│
-├── 📁 src/Frontend/
-│   ├── Templates/                      # HTML pages
-│   │   ├── index.html                  # Landing page + auth modals
-│   │   ├── CheckAssign.html            # File upload & comparison
-│   │   ├── DetailedReport.html         # Side-by-side diff report
-│   │   ├── history.html                # Analysis history
-│   │   └── profile.html                # User profile + settings
-│   ├── styles/                         # CSS (6 stylesheets)
-│   └── Scripts/
-│       ├── CheckAssign.js              # ⭐ Main checker logic
-│       ├── CheckBackend.js             # File extraction + local Jaccard
-│       ├── detailedReport.js           # Report viewer + PDF export
-│       ├── certificateModal.js         # 🎖️ Certificate generator + QR
-│       ├── history.js                  # History page logic
-│       ├── profile.js                  # Profile dashboard
-│       ├── SpellChecker.js             # Client-side typo detection
-│       └── toast.js                    # Toast notification system
-│
-├── 📁 tests/
-│   ├── plagiarismEngine.test.js        # 41 engine unit tests ✅
-│   ├── test_upload_flow.js             # 3 file extraction tests ✅
-│   └── api.test.js                     # 16 API integration tests ✅
-│
-└── 📁 Assets/
-    └── Screenshots/                    # UI screenshots & visual diagrams
+├── server.js                              # Express API server & React dist static host
+├── package.json                           # Root scripts & backend dependencies
+├── .env.example                           # Environment variable template
+├── Assets/
+│   └── Screenshots/                       # README banner, workflow diagram & UI captures
+└── src/
+    ├── Backend/
+    │   ├── Config/db.js                   # Mongoose connection (MONGO_URI / MONGODB_URI)
+    │   ├── Middleware/
+    │   │   ├── jsonwebtoken.js            # JWT verification & email extraction
+    │   │   └── passwordhash.js            # bcrypt password hashing helpers
+    │   ├── Models/
+    │   │   ├── usermodels.js              # User accounts schema
+    │   │   ├── filemodel.js               # Stored file chunks vault & reusable references
+    │   │   └── fileresultmodel.js         # Analysis sessions, thresholds & teacher reviews
+    │   ├── Routes/
+    │   │   ├── user.routes.js             # Auth & profile routes
+    │   │   ├── file.routes.js             # Vault filedata & teacher reference library routes
+    │   │   └── file.result.routes.js      # Results, reviews & session rename/delete routes
+    │   └── controllers/
+    │       ├── usercontrollers.js
+    │       ├── filecontroller.js
+    │       └── fileresultcontroller.js
+    └── Frontend/
+        ├── package.json                   # Frontend dependencies & Vite scripts
+        ├── vite.config.js                 # Dev server & /api proxy configuration
+        └── src/
+            ├── App.jsx                    # Router & Theme/Auth/Notification providers
+            ├── components/
+            │   ├── home/                  # HeroStage, StudentStage, TeacherStage, ReportPreview
+            │   ├── report/                # TeacherGridDashboard (Cards, Table, Heatmap, Matrix)
+            │   ├── Navbar.jsx             # Navigation + Light/Dark theme toggle
+            │   └── AuthModal.jsx          # Login & signup modal
+            ├── pages/
+            │   ├── HomePage.jsx           # Product overview & interactive showcase
+            │   ├── CheckAssignPage.jsx    # Multi-mode upload, paste, exclusions & analysis flow
+            │   ├── DetailedReportPage.jsx # Full batch/pair inspector, diff navigator & PDF export
+            │   ├── HistoryPage.jsx        # Saved session browser with search, rename & delete
+            │   └── ProfilePage.jsx        # Account overview & activity metrics
+            ├── services/api.js            # REST API client with JWT injection
+            ├── styles/                    # Semantic light/dark theme stylesheets
+            └── utils/
+                ├── documentParser.js      # Client-side PDF, DOCX, PPTX & TXT extraction
+                ├── plagiarism.js          # Chunking, exclusions, N-gram Jaccard & peer matrix
+                ├── formatters.js          # Batch metrics, risk badges & CSV export
+                └── pdfReport.js           # Client-side multi-page vector PDF report builder
 ```
-
-</details>
 
 ---
 
-## ⚙️ Local Setup
+## Local Setup
 
 ### Prerequisites
 
-- **Node.js v18+** → [nodejs.org](https://nodejs.org)
-- **MongoDB** (local or [Atlas cloud](https://mongodb.com/atlas))
+- **Node.js v18+**
+- **MongoDB** (local instance or MongoDB Atlas cluster)
 
-### Quick Start
+### 1. Clone & Install Dependencies
 
 ```bash
-# 1. Clone
-git clone https://github.com/yashika-34/Assignment-Plagarism.git
-cd Assignment-Plagarism
+git clone https://github.com/soham300/Assignment-Plagiarism.git
+cd Assignment-Plagiarism
 
-# 2. Install
+# Install backend dependencies
 npm install
 
-# 3. Configure
+# Install frontend dependencies
+npm run install:frontend
+```
+
+### 2. Configure Environment
+
+Create `.env` in the repository root (based on `.env.example`):
+
+```bash
 copy .env.example .env
 ```
 
-Edit `.env`:
 ```env
-PORT=3000
-MONGODB_URI=mongodb://127.0.0.1:27017/assigncheck
-JWT_SECRET=your_long_random_secret_here_min_32_chars
+PORT=8005
+MONGO_URI=mongodb://127.0.0.1:27017/assigncheck
+JWT_SECRET=replace_with_a_long_random_secret_at_least_32_chars
+CLIENT_ORIGIN=http://localhost:5173
 ```
 
+### 3. Run the Application
+
+#### Option A — Single Production Server (Express serving built React UI)
+
 ```bash
-# 4. Run
+npm run build:frontend
 npm start
 ```
 
-🌐 Open **[http://localhost:3000](http://localhost:3000)**
+Open **[http://localhost:8005](http://localhost:8005)**
 
----
+#### Option B — Development Mode (Hot Reload Backend + Vite Dev Server)
 
-## 🧪 Tests
+Run in two terminals:
 
 ```bash
-npm test              # 41 plagiarism engine unit tests
-npm run test:upload   # 3 file extraction & validation tests
-npm run test:api      # 16 API integration tests
-npm run test:all      # All 60 automated tests ✅
+# Terminal 1: Express API on port 8005
+npm run dev:backend
+
+# Terminal 2: Vite React dev server on port 5173 (proxies /api -> localhost:8005)
+npm run dev:frontend
 ```
 
-<details>
-<summary><b>📋 What's tested</b></summary>
+Open **[http://localhost:5173](http://localhost:5173)**
 
-- ✅ Text normalization & tokenization
-- ✅ Shingle generation (edge cases: short, empty, unicode)
-- ✅ **Symmetry**: `Sim(A,B) === Sim(B,A)` — mathematically verified
-- ✅ Identical / unrelated / partially overlapping documents  
-- ✅ Fuzzy typo alignment (Levenshtein ≤ 2)
-- ✅ Filter options: exclude quotes, references, small matches
-- ✅ Server-side score validation (spoofing prevention)
-- ✅ Auth flow: register → login → JWT → protected routes
-- ✅ Report save, fetch, delete (with ownership check)
-
-</details>
+> Note: Guest mode lets anyone test local file parsing, exclusions, classroom grid visualization, and PDF/CSV export without signing in. Sign in to save history sessions, teacher reviews, and reusable reference documents in MongoDB.
 
 ---
 
-## 🔐 Security
+## API Reference
 
-<details>
-<summary><b>🛡️ Security model</b></summary>
+All routes are mounted under `/api` (and mirrored at `/` for compatibility). Protected endpoints expect `Authorization: Bearer <token>`.
 
-| Feature | Implementation |
-|---|---|
-| Password storage | bcrypt hashed (10 rounds), never plain text |
-| Authentication | JWT Bearer tokens (7-day expiry) |
-| Password reset | 6-digit time-limited OTP (15 min) |
-| Student isolation | Students access **only their own** reports |
-| Teacher access | Full report + user data visibility |
-| Score integrity | Server **recalculates** from raw text — ignores client scores |
-| XSS prevention | File names via `.textContent`, never `innerHTML` |
-| Rate limiting | 30 auth / 15 min • 500 general / 15 min |
-
-</details>
-
----
-
-## 📐 Algorithm
-
-<details>
-<summary><b>🔬 Symmetric Jaccard Similarity explained</b></summary>
-
-AssignCheck splits each document into **4-word sliding shingles**, then computes:
-
-```
-Similarity(A, B) = |shingles(A) ∩ shingles(B)|  ×  100%
-                   ─────────────────────────────
-                   |shingles(A) ∪ shingles(B)|
-```
-
-**Guaranteed symmetric**: `Sim(A, B)` always equals `Sim(B, A)`.
-
-### Typo-Tolerant Matching
-Words with Levenshtein distance ≤ 1 (short) or ≤ 2 (long) are fuzzy-aligned before shingling — spelling mistakes still count toward similarity.
-
-### Directional Coverage
-```
-A→B coverage = |A ∩ B| / |A|  ×  100%   (how much of A is in B)
-B→A coverage = |A ∩ B| / |B|  ×  100%   (how much of B is in A)
-```
-
-### Performance (Batch Mode)
-- Student-vs-teacher: **parallel batches of 3** (no waiting)
-- Peer collusion matrix: **instant local Jaccard** (zero API calls)
-
-</details>
+| Method | Endpoint | Auth | Purpose |
+|:---|:---|:---:|:---|
+| `POST` | `/api/users` | — | Register user account |
+| `POST` | `/api/users/login` | — | Authenticate user and issue JWT |
+| `GET` | `/api/profile` | JWT | Fetch authenticated user profile |
+| `GET` | `/api/filedata` | JWT | Load user's saved document vault chunks |
+| `PUT` | `/api/filedata` | JWT | Append analyzed document chunks to vault |
+| `GET` | `/api/references` | JWT | List saved teacher reference documents |
+| `POST` | `/api/references` | JWT | Save a reusable teacher reference document |
+| `DELETE` | `/api/references/:refId` | JWT | Remove a saved teacher reference |
+| `GET` | `/api/fileresult` | JWT | Fetch saved analysis sessions & reports |
+| `PUT` | `/api/fileresult` | JWT | Store a new analysis session |
+| `PATCH` | `/api/fileresult/review` | JWT | Save teacher verdict and remarks on a submission |
+| `PATCH` | `/api/fileresult/session` | JWT | Rename a saved analysis session |
+| `DELETE` | `/api/fileresult/session` | JWT | Delete a saved analysis session |
 
 ---
 
-## 🚀 Deploy on Render
+## Similarity Algorithm Overview
 
-```yaml
-# render.yaml is already included — just connect your repo!
-```
+1. **Preprocessing & Exclusions**: Optional stripping of double-quoted passages (`"..."`), detected `References` / `Bibliography` / `Works Cited` trailing sections, and question-template n-grams before indexing.
+2. **Sliding Chunking**: Normalizes documents into token streams and segments them into `100`-word chunks (with optional `25`-word boundary overlap so copied prose straddling chunk boundaries still scores accurately).
+3. **Symmetric N-Gram Jaccard**: Builds `3`-gram, `4`-gram, or `6`-gram sets per chunk and computes:
 
-1. Fork this repo
-2. [dashboard.render.com](https://dashboard.render.com) → **New Web Service**
-3. Connect `yashika-34/Assignment-Plagarism`
-4. Add environment variables:
+$$\text{Similarity}(A, B) = \frac{|\text{Grams}(A) \cap \text{Grams}(B)|}{|\text{Grams}(A) \cup \text{Grams}(B)|} \times 100\%$$
 
-| Key | Value |
-|---|---|
-| `MONGODB_URI` | Your MongoDB Atlas URI |
-| `JWT_SECRET` | A long random string |
-
-5. Click **Deploy** ✅ — auto-deploys on every push to `main`
-
----
-
-## 🎭 Demo Accounts
-
-| Role | Email | Password |
-|---|---|---|
-| 👨‍🏫 Teacher | `teacher@example.edu` | `Teacher123!` |
-| 👨‍🎓 Student | `student@example.edu` | `Student123!` |
-
----
-
-## 📋 Supported File Formats
-
-<div align="center">
-
-| Format | Extraction | Max Size |
-|:---:|:---:|:---:|
-| `.txt` | Native `File.text()` API | 50 MB |
-| `.pdf` | PDF.js text layer | 50 MB |
-| `.docx` | Mammoth.js | 50 MB |
-
-> ⚠️ Scanned PDFs (image-only, no text layer) return 0% similarity
-
-</div>
+4. **Chunk Heatmap & Peer Cross-Check**: Maps each student submission across individual teacher reference sections (`C1..Cn`) and computes pairwise `Student × Student` Jaccard scores to detect peer collusion independently of teacher material.
 
 ---
 
 <div align="center">
 
-### ⭐ If you find this useful, give it a star!
-
-[![GitHub Stars](https://img.shields.io/github/stars/yashika-34/Assignment-Plagarism?style=social)](https://github.com/yashika-34/Assignment-Plagarism/stargazers)
-
----
-
-**Made with ❤️ for academic integrity**
-
-[![Deployed on Render](https://img.shields.io/badge/Deployed%20on-Render-46e3b7?style=for-the-badge&logo=render&logoColor=white)](https://assignment-plagarism-2.onrender.com)
+**[soham300/Assignment-Plagiarism](https://github.com/soham300/Assignment-Plagiarism)**
 
 </div>
-
