@@ -2,39 +2,41 @@
 node_modules/
 package-lock.json
 package.json
+finalserver.js
+Assets
 
 
 
 
 # 3. Ignore all files inside Backend but keep the folder structure
-!src/Backend/.gitkeep
-!src/Backend/HomeBackend.js
-!src/Backend/CheckBackend.js
+# !src/Backend/.gitkeep
+# !src/Backend/HomeBackend.js
+# !src/Backend/CheckBackend.js
 
 
 # 4. Ignore all files inside Frontend subfolders but keep the folder structure
 # src/Frontend/Scripts/*
-!src/Frontend/Scripts/.gitkeep
-!src/Frontend/Scripts/CheckAssign.js
-!src/Frontend/Scripts/HomeDesign.js
-!src/Frontend/Scripts/Homesignup.js
+# !src/Frontend/Scripts/.gitkeep
+# !src/Frontend/Scripts/CheckAssign.js
+# !src/Frontend/Scripts/HomeDesign.js
+# !src/Frontend/Scripts/Homesignup.js
 
 # src/Frontend/Templates/*
-!src/Frontend/Templates/.gitkeep
-!src/Frontend/Templates/index.html
-!src/Frontend/Templates/CheckAssign.html
+# !src/Frontend/Templates/.gitkeep
+# !src/Frontend/Templates/index.html
+# !src/Frontend/Templates/CheckAssign.html
 
 # src/Frontend/styles/*
-!src/Frontend/styles/.gitkeep
-!src/Frontend/Scripts/Profile.js
-!src/Frontend/Scripts/detailedReport.js
+# !src/Frontend/styles/.gitkeep
+# !src/Frontend/Scripts/Profile.js
+# !src/Frontend/Scripts/detailedReport.js
 
-!src/Frontend/Templates/DetailedReport.html
-!src/Frontend/Templates/profile.html
+# !src/Frontend/Templates/DetailedReport.html
+# !src/Frontend/Templates/profile.html
 
-!src/Frontend/styles/profile.css
+# !src/Frontend/styles/profile.css
 
-!src/Frontend/Templates/history.html
+# !src/Frontend/Templates/history.html
 
 
 .env
