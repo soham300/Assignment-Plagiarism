@@ -7,14 +7,14 @@ const app=express()
 // app.use(express.json())
 const cors=require("cors")
 require("dotenv").config();
-const {connection}=require("./src/CE2/Config/db")   
-const {router}=require("./src/CE2/Routes/user.routes")
-const {filerouter}=require("./src/CE2/Routes/file.routes")
-const {fileresultrouter}=require("./src/CE2/Routes/file.result.routes")
-const {databaserouter}=require("./src/CE2/Routes/database.routes")
+const {connection}=require("./Config/db")   
+const {router}=require("./Routes/user.routes")
+const {filerouter}=require("./Routes/file.routes")
+const {fileresultrouter}=require("./Routes/file.result.routes")
+const {databaserouter}=require("./Routes/database.routes")
 
 app.use(cors({
-    origin: ["http://127.0.0.1:5500"," http://localhost:5174/"],
+    origin: "*",
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
@@ -26,7 +26,9 @@ app.use("/",filerouter)
 app.use("/",fileresultrouter)
 app.use("/",databaserouter)
 
-app.listen(8005,async()=>{
+
+const PORT = process.env.PORT || 8005;
+app.listen(PORT,async()=>{
     try{
         await connection
         console.log("done")
