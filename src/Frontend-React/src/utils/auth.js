@@ -1,4 +1,5 @@
-const API_BASE = '/api';
+const API_BASE = 'https://assignment-plagiarism-zcmo.onrender.com';
+
 
 export function getToken() {
   return localStorage.getItem('token');

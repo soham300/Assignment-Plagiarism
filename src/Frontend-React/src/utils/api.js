@@ -1,6 +1,6 @@
 import { getToken } from './auth';
 
-const API_BASE = '/api';
+const API_BASE = 'https://assignment-plagiarism-zcmo.onrender.com';
 
 async function apiRequest(path, options = {}) {
   const token = getToken();
