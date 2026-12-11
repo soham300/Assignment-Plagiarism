@@ -1,7 +1,6 @@
 # 1. Ignore standard environment/package folders
 node_modules/
 package-lock.json
-Frontend-React
 Assets
 finalserver.js
 src/CE1
