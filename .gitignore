@@ -1,10 +1,11 @@
 # 1. Ignore standard environment/package folders
 node_modules/
 package-lock.json
-Assets
+
 finalserver.js
-src/CE1
+
 packagenew.json
+src/Frontend-React/src/assets
 
 
 
